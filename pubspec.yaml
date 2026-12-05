@@ -1,0 +1,24 @@
+name: file_picker_harmonyos
+description: "HarmonyOS (OpenHarmony) platform implementation of the file_picker Flutter plugin (13.x FilePickerPlatform: pick / save / directory)."
+# pub.dev 上的 file_picker_ohos 是 2024 年的 10.x 老包（sdk <3.0），已不可用；
+# 这里换名避免冲突，接入方式见 README（path 或 git 依赖）。
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker_platform_interface: ^4.2.0
+  cross_file: ^0.3.5
+
+# 原生实现（ohos/ 的 ArkTS 模块）+ Dart 注册（dartPluginClass：引擎启动时替换
+# FilePickerPlatform.instance，业务代码仍只写 FilePicker.pickFiles(...)）。
+flutter:
+  plugin:
+    platforms:
+      ohos:
+        pluginClass: FilePickerPlugin
+        dartPluginClass: FilePickerOhos

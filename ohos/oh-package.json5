@@ -1,0 +1,11 @@
+{
+  "name": "file_picker_harmonyos",
+  "version": "1.0.0",
+  "description": "file_picker 13.x 的鸿蒙平台实现（选择 / 保存 / 目录）",
+  "main": "index.ets",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:./har/flutter.har"
+  }
+}

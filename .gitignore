@@ -1,0 +1,17 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec.lock
+**/doc/api/
+
+# OHOS 构建生成物（har 每次构建都会重写）
+/ohos/oh_modules
+/ohos/BuildProfile.ets
+/ohos/oh-package-lock.json5
+/ohos/build
+
+# 编辑器 / 系统
+.idea/
+*.iml
+.DS_Store

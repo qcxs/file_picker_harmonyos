@@ -1,0 +1,30 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub related
+/pubspec.lock
+**/doc/api/
+.dart_tool/
+.packages
+build/
+
+# OHOS 构建生成物（与仓库根 ohos/.gitignore 保持一致）：
+# 每次构建都会按 debug/release 重写，不应入库。
+/oh_modules
+/BuildProfile.ets
+/oh-package-lock.json5
