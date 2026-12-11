@@ -139,7 +139,12 @@ final class FilePickerOhos extends FilePickerPlatform {
     required String mimeType,
     String? dialogTitle,
     String? initialDirectory,
+    // file_picker_platform_interface 4.5.0 新增（已标 @Deprecated，5.0.0 移除）。
+    // 本包同时要兼容 4.2.0（无此参数）与 4.5.0（有此参数）：子类多一个可选
+    // 命名参数对旧接口仍然合法，所以保持 ^4.2.0 约束、两版都能编译。
+    List<String>? allowedExtensions,
     Function(FilePickerStatus)? onFileSaving,
+    DarwinOptions darwinOptions = const DarwinOptions(),
     WindowsOptions windowsOptions = const WindowsOptions(),
     LinuxOptions linuxOptions = const LinuxOptions(),
     WebOptions webOptions = const WebOptions(),
@@ -151,6 +156,9 @@ final class FilePickerOhos extends FilePickerPlatform {
       'dialogTitle': dialogTitle,
       // 语义与 13.x 一致：保存对话框的初始位置；鸿蒙侧只在它是 URI 时透传
       'initialDirectory': initialDirectory,
+      // 鸿蒙侧目前不按扩展名过滤保存对话框，参数照传（原生忽略即无副作用），
+      // 保证与 13.x / 4.5.0 的调用面一致。
+      'allowedExtensions': allowedExtensions,
     });
     if (saved == null || saved.isEmpty) return null;
     return Uri.tryParse(saved) ?? Uri.file(saved);
